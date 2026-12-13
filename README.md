@@ -102,3 +102,13 @@ If you need help building the evaluations themselves, these separate paid resour
 - Sibling Actions: [LLM Cost Gate](https://github.com/rxlee123/llm-cost-gate-action) · [RAG Eval Gate](https://github.com/rxlee123/rag-eval-action) · [MCP Contract Lint](https://github.com/rxlee123/mcp-contract-lint-action)
 - Engineering guides: [rxlee123.github.io/#guides](https://rxlee123.github.io/#guides)
 - All CI gates: [rxlee123.github.io/#actions](https://rxlee123.github.io/#actions)
+
+## RannyX tools, servers & services
+
+Try [Agent & Prompt Eval Diff](https://rxlee123.github.io/tools/agent-eval-diff.html) or browse the [full seven-tool directory](https://rxlee123.github.io/tools/) — free browser tools with no CDN dependencies.
+
+Related live Official MCP Registry / GHCR Docker servers: [agent-ci-mcp-server](https://github.com/rxlee123/agent-ci-mcp-server) (`io.github.rxlee123/agent-ci-mcp-server`, `ghcr.io/rxlee123/agent-ci-mcp-server`), [mcp-guard-mcp-server](https://github.com/rxlee123/mcp-guard-mcp-server) (`io.github.rxlee123/mcp-guard-mcp-server`, `ghcr.io/rxlee123/mcp-guard-mcp-server`), and [rag-eval-mcp-server](https://github.com/rxlee123/rag-eval-mcp-server) (`io.github.rxlee123/rag-eval-mcp-server`, `ghcr.io/rxlee123/rag-eval-mcp-server`).
+
+[RannyX Engineering Studio fixed-scope services](https://rxlee123.github.io/#services) · [AgentEval CI Pro Kit ($19)](https://rxlee3.gumroad.com/l/zslfej) · [Complete 5-in-1 Suite ($39)](https://rxlee3.gumroad.com/l/qklfjg).
+
+<!-- RannyX ecosystem links -->
