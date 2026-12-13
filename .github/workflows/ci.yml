@@ -1,0 +1,39 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest && python -m pytest -q
+      - uses: ./
+        id: clean
+        with:
+          baseline-file: examples/baseline.json
+          candidate-file: examples/baseline.json
+      - uses: ./
+        id: advisory
+        with:
+          baseline-file: examples/baseline.json
+          candidate-file: examples/candidate.json
+          fail-on-regression: 'false'
+      - name: Check composite outputs
+        env:
+          CLEAN: ${{ steps.clean.outputs.status }}
+          STATUS: ${{ steps.advisory.outputs.status }}
+          RATE: ${{ steps.advisory.outputs.pass-rate-delta }}
+          COST: ${{ steps.advisory.outputs.cost-delta-pct }}
+          P95: ${{ steps.advisory.outputs.p95-latency-ms }}
+          REPORT: ${{ steps.advisory.outputs.report-path }}
+        run: |
+          test "$CLEAN" = pass
+          test "$STATUS" = fail
+          test "$RATE" = -0.5
+          test "$COST" = 30.0
+          test "$P95" = 950
+          test -s "$REPORT"

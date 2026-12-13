@@ -1,0 +1,61 @@
+name: AgentEval CI Regression and Cost Gate
+description: Compare matched AI agent evaluations for pass-rate drops, cost increases and p95 latency.
+author: RannyX
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  baseline-file:
+    description: Baseline JSON or JSONL file
+    required: true
+  candidate-file:
+    description: Candidate JSON or JSONL file
+    required: true
+  max-pass-rate-drop:
+    description: Allowed absolute rate drop (0 to 1)
+    default: '0.0'
+  max-cost-increase-pct:
+    description: Allowed total cost increase in percent
+    default: '15.0'
+  max-p95-latency-ms:
+    description: Candidate p95 ceiling in milliseconds (0 disables)
+    default: '0'
+  fail-on-regression:
+    description: Fail the step when any gate is exceeded
+    default: 'true'
+outputs:
+  status:
+    description: pass or fail
+    value: ${{ steps.evaluate.outputs.status }}
+  pass-rate-delta:
+    description: Candidate rate minus baseline rate
+    value: ${{ steps.evaluate.outputs.pass-rate-delta }}
+  cost-delta-pct:
+    description: Total cost change in percent or unbounded
+    value: ${{ steps.evaluate.outputs.cost-delta-pct }}
+  p95-latency-ms:
+    description: Candidate p95 in milliseconds
+    value: ${{ steps.evaluate.outputs.p95-latency-ms }}
+  report-path:
+    description: Workspace-relative JSON report path
+    value: ${{ steps.evaluate.outputs.report-path }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+    - id: evaluate
+      shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline-file }}
+        CANDIDATE: ${{ inputs.candidate-file }}
+        DROP: ${{ inputs.max-pass-rate-drop }}
+        COST: ${{ inputs.max-cost-increase-pct }}
+        LATENCY: ${{ inputs.max-p95-latency-ms }}
+        FAIL: ${{ inputs.fail-on-regression }}
+      run: |
+        python -I "$GITHUB_ACTION_PATH/src/agent_eval_action.py" \
+          --max-pass-rate-drop="$DROP" --max-cost-increase-pct="$COST" \
+          --max-p95-latency-ms="$LATENCY" --fail-on-regression="$FAIL" \
+          -- "$BASELINE" "$CANDIDATE"

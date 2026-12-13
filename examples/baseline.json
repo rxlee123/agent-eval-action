@@ -1,0 +1,4 @@
+[
+  {"case_id":"lookup","passed":true,"cost_usd":0.01,"latency_ms":120,"tokens":400},
+  {"case_id":"refund","passed":true,"cost_usd":0.03,"latency_ms":800,"tokens":900,"tool_calls":2}
+]
