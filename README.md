@@ -1,5 +1,7 @@
 # AgentEval CI
 
+[![CI](https://github.com/rxlee123/agent-eval-action/actions/workflows/ci.yml/badge.svg)](https://github.com/rxlee123/agent-eval-action/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/rxlee123/agent-eval-action)](https://github.com/rxlee123/agent-eval-action/releases/tag/v1.0.0) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Compare two recorded AI agent runs before merging a change. Catch pass-rate drops, cost increases and slow tail latency without calling a model. The evaluator uses only the Python 3.12 standard library. No API keys or PR write permissions required.
 
 ## Try it locally
@@ -94,3 +96,9 @@ If you need help building the evaluations themselves, these separate paid resour
 
 - [AgentEval CI Pro Kit — $19](https://rxlee3.gumroad.com/l/zslfej): 40-scenario benchmark, trajectory graders and CI templates.
 - [RannyX Complete 5-in-1 AI Agent & MCP Engineering Suite — $39](https://rxlee3.gumroad.com/l/qklfjg): 521 tests; saves $52 compared with buying separately.
+
+## Related RannyX Actions & Engineering Guides
+
+- Sibling Actions: [LLM Cost Gate](https://github.com/rxlee123/llm-cost-gate-action) · [RAG Eval Gate](https://github.com/rxlee123/rag-eval-action) · [MCP Contract Lint](https://github.com/rxlee123/mcp-contract-lint-action)
+- Engineering guides: [rxlee123.github.io/#guides](https://rxlee123.github.io/#guides)
+- All CI gates: [rxlee123.github.io/#actions](https://rxlee123.github.io/#actions)
