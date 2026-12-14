@@ -18,6 +18,8 @@ The candidate deliberately fails the refund case and costs 30% more. Advisory mo
 
 Estimate sample size, CI cost and parallel runtime with the [Agent Eval Power Calculator](https://gist.github.com/rxlee123/4bc55aa1eb02680cf772154713ea29e0) before scheduling runs.
 
+Prefer a browser? Try the [AI Agent Eval Sample-Size & CI Cost Planner](https://rxlee123.github.io/tools/agent-eval-suite-planner.html).
+
 Save as `.github/workflows/agent-eval.yml`. Commit your two evaluation files at the paths below, or generate them in an earlier step. The composite action sets up Python 3.12.
 
 ```yaml
