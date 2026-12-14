@@ -96,6 +96,7 @@ If you need help building the evaluations themselves, these separate paid resour
 
 - [AgentEval CI Pro Kit — $19](https://rxlee3.gumroad.com/l/zslfej): 40-scenario benchmark, trajectory graders and CI templates.
 - [RannyX Complete 5-in-1 AI Agent & MCP Engineering Suite — $39](https://rxlee3.gumroad.com/l/qklfjg): 521 tests; saves $52 compared with buying separately.
+- [7-in-1 All-Access Suite — $49](https://rxlee3.gumroad.com/l/memccg): saves $80 compared with buying all seven kits separately.
 
 ## Related RannyX Actions & Engineering Guides
 
